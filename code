@@ -1,0 +1,35 @@
+import cv2
+from google.colab.patches import cv2_imshow
+from google.colab import files
+import numpy as np
+
+# 1️⃣ Upload an image
+uploaded = files.upload()
+img_path = list(uploaded.keys())[0]
+img = cv2.imread(img_path)
+
+# 2️⃣ Generate variations
+flip = cv2.flip(img, 1)  # Horizontal flip
+bright = cv2.convertScaleAbs(img, alpha=1.2, beta=30)  # Brighter
+dark = cv2.convertScaleAbs(img, alpha=0.7, beta=-30)   # Darker
+blur = cv2.GaussianBlur(img, (7,7), 0)                 # Blur
+edges = cv2.Canny(img, 100, 200)                       # Edge detection
+
+# 3️⃣ Show images in Colab
+print("Original Image")
+cv2_imshow(img)
+
+print("Flipped Image")
+cv2_imshow(flip)
+
+print("Brighter Image")
+cv2_imshow(bright)
+
+print("Darker Image")
+cv2_imshow(dark)
+
+print("Blurred Image")
+cv2_imshow(blur)
+
+print("Edges Image")
+cv2_imshow(edges)
